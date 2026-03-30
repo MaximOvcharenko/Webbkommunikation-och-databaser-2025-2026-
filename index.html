@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">   
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+</head>
+<body>
+    <h1>My public ip <span id="ip"></span>
+    </h1>
+</body>
+<script>
+
+    const apiUrl = "https://docker-fastapi-ovcharem-prject1.2.rahtiapp.fi/api/ip";
+    async function getIp() {
+        const res = await fetch(apiUrl);
+        const data = await res.json();
+
+        console.log(data);
+        document.getElementById('ip').textContent = data.ip;
+    }
+    getIp();
+</script>
+</html>
